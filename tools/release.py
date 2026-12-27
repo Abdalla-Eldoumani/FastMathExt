@@ -10,8 +10,9 @@ the upload is exercised before a tag exists:
 --prepare (implied by --dry-run) checks that the tag, pyproject.toml, and every
 file name carry the same version, writes the release notes (the version's
 CHANGELOG.md section) and SHA256SUMS into the dist directory, and prints the
-`gh release create` command. --publish runs that command; the workflow attests
-the files between the two steps.
+`gh release create` command. --publish runs that command, or adds the files to
+the release if there is one already; the workflow attests the files between the
+two steps.
 """
 
 from __future__ import annotations
@@ -96,6 +97,10 @@ def main(argv: list[str]) -> int:
     cmd = prepare(args.dist, args.tag)
     print(" ".join(cmd))
     if args.publish:
+        tag, files = cmd[3], cmd[4:cmd.index("--verify-tag")]
+        # A tag made on GitHub's release page comes with its release, so only the files are missing.
+        if subprocess.run(["gh", "release", "view", tag], capture_output=True, check=False).returncode == 0:
+            cmd = ["gh", "release", "upload", tag, *files]
         return subprocess.run(cmd, check=False).returncode
     return 0
 
