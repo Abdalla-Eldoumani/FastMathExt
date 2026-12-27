@@ -14,15 +14,14 @@ That laptop CPU has AVX2 and no AVX-512. On a CPU with AVX-512, NumPy's OpenBLAS
 
 ## Try it
 
-There are ready-made files for Windows and Linux on x86-64, from Python 3.12 on. They're on the release page and not on PyPI yet, where `peregrine` is someone else's blog system for Django, so pip gets told where to look.
+There are ready-made files for Windows and Linux on x86-64, from Python 3.12 on. The package is called `peregrine-linalg`, because `peregrine` on PyPI is someone else's blog system for Django.
 
 ```bash
-pip install numpy platformdirs
-pip install peregrine-linalg --no-index --find-links https://github.com/Abdalla-Eldoumani/peregrine/releases/expanded_assets/v3.2.0
+pip install peregrine-linalg
 python -m peregrine.check
 ```
 
-The last command tries the promises on your own machine. It runs every operation on 1 to 8 threads and compares the bits, measures the error of long products against exact arithmetic, and forks a process after a threaded product. On a two-core Xeon server it took 19 seconds of processor time and printed this, ending with `All three hold`.
+The second command tries the promises on your own machine. It runs every operation on 1 to 8 threads and compares the bits, measures the error of long products against exact arithmetic, and forks a process after a threaded product. On a two-core Xeon server it took 19 seconds of processor time and printed this, ending with `All three hold`.
 
 ```
 Peregrine 3.2.0, NumPy 2.5.5, 2 CPUs
@@ -94,7 +93,7 @@ NumPy is faster at a dot product, and at a small result with a long inner dimens
 
 ## What it doesn't do yet
 
-It has no AVX-512 kernels and no ARM build, it isn't on PyPI yet, and it only covers the seven operations above. The GPU's answers come from cuBLAS, so the same-bits promise stops at the CPU.
+It has no AVX-512 kernels and no ARM build, and it only covers the seven operations above. The GPU's answers come from cuBLAS, so the same-bits promise stops at the CPU.
 
 ## Working on it
 
