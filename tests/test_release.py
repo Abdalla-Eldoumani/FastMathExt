@@ -4,6 +4,7 @@ from importlib.metadata import version as _metadata_version
 import hashlib
 import importlib.util
 import os
+import subprocess
 import tomllib
 import zipfile
 
@@ -63,6 +64,24 @@ def test_release_prepare_writes_notes_and_checksums(tmp_path):
     want = sorted(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}" for f in files)
     assert sorted(sums) == want
     assert (tmp_path / "RELEASE_NOTES.md").read_text(encoding="utf-8") == release.changelog_section(v)
+
+
+@pytest.mark.parametrize("exists, verb", [(False, "create"), (True, "upload")])
+def test_release_publish_adds_files_to_a_release_that_exists(tmp_path, monkeypatch, exists, verb):
+    release = _tool("release")
+    v = release.project_version()
+    sdist = tmp_path / f"peregrine_linalg-{v}.tar.gz"
+    sdist.write_bytes(b"x")
+    calls = []
+
+    def run(cmd, **_):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 1 if cmd[2] == "view" and not exists else 0)
+
+    monkeypatch.setattr(release.subprocess, "run", run)
+    assert release.main(["--dist", str(tmp_path), "--tag", f"v{v}", "--publish"]) == 0
+    assert calls[-1][2] == verb
+    assert {str(sdist), str(tmp_path / "SHA256SUMS")} <= set(calls[-1])
 
 
 def test_release_refuses_a_mismatched_tag_or_file(tmp_path):
