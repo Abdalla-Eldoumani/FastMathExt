@@ -60,7 +60,13 @@ pg.scaled_relu(a, scale=3.0)     # maximum(3*a, 0)
 
 It takes two-dimensional float32 and float64 arrays, reads them in place, and gives back ordinary NumPy arrays. `pg.set_num_threads(n)` or the `PEREGRINE_NUM_THREADS` variable sets the thread count, which is otherwise one per core. On Linux, a process forked after importing Peregrine runs its calls on one thread.
 
-For an NVIDIA GPU, add `--config-settings=cmake.define.PG_ENABLE_CUDA=ON` to the install, with the CUDA Toolkit 12.8 in place. `pg.to_device(a)` puts an array on the GPU and a product of two such arrays runs there. After `pg.calibrate()`, large float32 products of ordinary arrays go to the GPU by themselves when that's faster on your machine.
+The ready-made files are for the CPU. For an NVIDIA GPU, have pip build it, with a C++20 compiler and the CUDA Toolkit 12.8 in place:
+
+```bash
+pip install peregrine-linalg --no-binary peregrine-linalg --config-settings=cmake.define.PG_ENABLE_CUDA=ON
+```
+
+`pg.to_device(a)` puts an array on the GPU and a product of two such arrays runs there. After `pg.calibrate()`, large float32 products of ordinary arrays go to the GPU by themselves when that's faster on your machine.
 
 ## How it works
 
