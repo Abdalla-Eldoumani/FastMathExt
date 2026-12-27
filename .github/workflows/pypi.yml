@@ -1,0 +1,28 @@
+name: pypi
+
+# Puts the files of a finished GitHub release on PyPI. Run it by hand with the tag.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release to publish, like v3.2.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    # PyPI checks that the files come from this workflow, so there is no token to keep.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D dist -p '*.whl' -p '*.tar.gz'
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
