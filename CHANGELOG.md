@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.1
+
+The first version on PyPI, so `pip install peregrine-linalg` works. The library is
+the same as in 3.2.0.
+
 ## 3.2.0
 
 ### Fixed
