@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "peregrine-linalg"
-version = "3.2.0"
+version = "3.2.1"
 description = "Matrix products for NumPy arrays with the same bits on any number of threads: AVX2 kernels in C++, optional CUDA"
 readme = "README.md"
 requires-python = ">=3.12"
