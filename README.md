@@ -21,22 +21,22 @@ pip install peregrine-linalg
 python -m peregrine.check
 ```
 
-The second command tries the promises on your own machine. It runs every operation on 1 to 8 threads and compares the bits, measures the error of long products against exact arithmetic, and forks a process after a threaded product. On a two-core Xeon server it took 19 seconds of processor time and printed this, ending with `All three hold`.
+The second command tries the promises on your own machine. It runs every operation on 1 to 8 threads and compares the bits, measures the error of long products against exact arithmetic, and forks a process after a threaded product. On a two-core Xeon server it took 22 seconds of processor time and printed this, ending with `All three hold`.
 
 ```
-Peregrine 3.2.0, NumPy 2.5.5, 2 CPUs
+Peregrine 3.2.1, NumPy 2.5.5, 2 CPUs
 The same calls on 1 to 8 threads, in C and in Fortran order
   peregrine  0 of 60 results change with the thread count, 0 of 22 with the memory order
-  numpy      20 of 44 results change with the thread count, 5 of 22 with the memory order
+  numpy      26 of 44 results change with the thread count, 4 of 22 with the memory order
 Error of long products against exact arithmetic, in eps * (|a| @ |b|)
-  float32  X.T @ X, X normal, 1,000,000 x 2            peregrine   0.54  numpy   9.70  bound 280
-  float32  a dot product of 1,000,000 values in [0, 1) peregrine   0.42  numpy   5.15  bound 280
-  float32  1,000,000 copies of 0.1, squared and added  peregrine   6.80  numpy 354.14  bound 280
-  float32  random shapes                               peregrine   4.17  numpy   5.98  bound 280
-  float64  X.T @ X, X normal, 1,000,000 x 2            peregrine   0.34  numpy   9.15  bound 280
-  float64  a dot product of 1,000,000 values in [0, 1) peregrine   0.30  numpy   3.45  bound 280
-  float64  1,000,000 copies of 0.1, squared and added  peregrine  23.44  numpy  82.24  bound 280
-  float64  random shapes                               peregrine   3.56  numpy   5.79  bound 280
+  float32  X.T @ X, X normal, 1,000,000 x 2            peregrine   0.54  numpy   1.07  bound 280
+  float32  a dot product of 1,000,000 values in [0, 1) peregrine   0.42  numpy  21.68  bound 280
+  float32  1,000,000 copies of 0.1, squared and added  peregrine   6.80  numpy 169.82  bound 280
+  float32  random shapes                               peregrine   4.17  numpy   4.17  bound 280
+  float64  X.T @ X, X normal, 1,000,000 x 2            peregrine   0.34  numpy   2.28  bound 280
+  float64  a dot product of 1,000,000 values in [0, 1) peregrine   0.30  numpy   2.06  bound 280
+  float64  1,000,000 copies of 0.1, squared and added  peregrine  23.44  numpy 3051.20  bound 280
+  float64  random shapes                               peregrine   3.56  numpy   4.46  bound 280
   float32  33,554,432 ones times ones: 33,554,432
 Fork after a product on 4 threads: the child's product has the same bits
 ```
